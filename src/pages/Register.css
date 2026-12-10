@@ -1,0 +1,174 @@
+.register-page { align-items: flex-start; padding: 40px 24px; }
+.register-card { max-width: 600px; }
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 8px;
+}
+.step-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #B2BEC3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.step-dot.active { background: #6C5CE7; color: white; }
+.step-dot.done { background: #00B894; color: white; }
+.step-line {
+  flex: 1; height: 3px;
+  background: #E2E8F0;
+  transition: background 0.3s;
+  max-width: 60px;
+}
+.step-line.done { background: #00B894; }
+.step-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 4px;
+}
+.step-label {
+  font-size: 11px;
+  color: #B2BEC3;
+  font-weight: 500;
+  text-align: center;
+  flex: 1;
+}
+.step-label.active { color: #6C5CE7; font-weight: 700; }
+
+.step-content { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media(max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+
+.phone-row { display: flex; gap: 10px; }
+.country-code-select { width: 110px; flex-shrink: 0; }
+
+.gender-options { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.gender-option {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.gender-option input[type=radio] { display: none; }
+.gender-option.selected {
+  border-color: #6C5CE7;
+  background: rgba(108,92,231,0.08);
+  color: #6C5CE7;
+  font-weight: 600;
+}
+.gender-option:hover { border-color: #6C5CE7; }
+
+.upload-area {
+  border: 2px dashed #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.upload-area:hover { border-color: #6C5CE7; }
+.upload-area input[type=file] {
+  position: absolute; inset: 0;
+  opacity: 0; cursor: pointer;
+  width: 100%; height: 100%;
+}
+.upload-preview {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.upload-placeholder { color: #B2BEC3; font-size: 14px; }
+
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.strength-bar {
+  flex: 1; height: 6px;
+  background: #E2E8F0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.strength-fill { height: 100%; border-radius: 10px; transition: all 0.4s; }
+
+.password-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 10px;
+}
+.pwd-rule {
+  font-size: 12px;
+  color: #B2BEC3;
+  transition: color 0.2s;
+}
+.pwd-rule.pass { color: #00B894; }
+
+.review-grid {
+  background: #F7F8FC;
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media(max-width: 500px) { .review-grid { grid-template-columns: 1fr; } }
+.review-item { display: flex; flex-direction: column; gap: 2px; }
+.review-item span { font-size: 11px; color: #B2BEC3; text-transform: uppercase; letter-spacing: 0.5px; }
+.review-item strong { font-size: 14px; color: #2D3436; }
+
+.captcha-box {
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  background: #F7F8FC;
+}
+.captcha-label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; cursor: pointer; flex: 1;
+}
+.captcha-label input { width: 18px; height: 18px; cursor: pointer; }
+.captcha-logo { font-size: 28px; }
+
+.checkbox-label {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: #636E72; cursor: pointer;
+}
+.checkbox-label input { width: 18px; height: 18px; margin-top: 2px; }
+
+.step-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  justify-content: flex-end;
+}
